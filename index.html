@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>달콤한 함정 탈출하기 - 영양 수업</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Round:wght@400;700;800&display=swap');
+        
+        body {
+            font-family: 'Nanum Round', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .sugar-bg {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+        }
+        .dark .sugar-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        .blob {
+            position: absolute;
+            z-index: -1;
+            filter: blur(40px);
+            opacity: 0.5;
+        }
+        .solution-gradient {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+        }
+        .dark .solution-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 10px;
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="sugar-bg text-slate-800 dark:text-slate-100 overflow-x-hidden">
+
+    <!-- Theme Toggle Button -->
+    <button onclick="toggleTheme()" class="theme-toggle p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-lg border border-slate-200 dark:border-slate-700 hover:scale-110 transition-transform">
+        <span id="theme-icon" class="text-2xl">🌙</span>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center text-center p-6 overflow-hidden">
+        <div class="blob w-64 h-64 bg-pink-300 dark:bg-pink-900 rounded-full top-20 -left-20 animate-pulse"></div>
+        <div class="blob w-96 h-96 bg-yellow-200 dark:bg-indigo-900 rounded-full bottom-20 -right-20 animate-bounce" style="animation-duration: 10s;"></div>
+        
+        <div class="z-10">
+            <span class="inline-block px-4 py-1 mb-4 text-sm font-bold text-pink-500 bg-pink-100 dark:bg-pink-900/30 rounded-full">영양교사 선생님과 함께하는</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                반짝이는 설탕의<br><span class="text-pink-500 dark:text-pink-400 text-6xl md:text-8xl">달콤한 함정!</span>
+            </h1>
+            <p class="text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
+                탕후루, 카페 음료... 우리 입에는 너무 맛있지만,<br>우리 몸 속에서는 어떤 일이 벌어지고 있을까요?
+            </p>
+            <a href="#quiz-section" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg transition-transform active:scale-95 inline-block">
+                함정 탐험 시작하기 ✨
+            </a>
+        </div>
+        
+        <div class="mt-16 flex space-x-4 opacity-70">
+            <span class="text-4xl animate-bounce" style="animation-delay: 0.1s">🍭</span>
+            <span class="text-4xl animate-bounce" style="animation-delay: 0.3s">🥤</span>
+            <span class="text-4xl animate-bounce" style="animation-delay: 0.5s">🍩</span>
+            <span class="text-4xl animate-bounce" style="animation-delay: 0.2s">🍓</span>
+            <span class="text-4xl animate-bounce" style="animation-delay: 0.4s">🍦</span>
+        </div>
+    </header>
+
+    <!-- Quiz Section -->
+    <section id="quiz-section" class="py-20 bg-white dark:bg-slate-900/50 shadow-inner transition-colors">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">🍭 설탕 퀴즈: 얼마나 들었을까요?</h2>
+            
+            <div id="quiz-container" class="grid md:grid-cols-2 gap-8">
+                <!-- Quiz Item 1 -->
+                <div id="quiz-1" class="relative p-6 border-2 border-dashed border-pink-200 dark:border-pink-900 rounded-3xl text-center card-hover bg-pink-50/30 dark:bg-pink-900/10">
+                    <div class="text-6xl mb-4">🍓🍓</div>
+                    <h3 class="text-xl font-bold mb-4 dark:text-pink-200">딸기 탕후루 1꼬치</h3>
+                    <div class="quiz-options flex flex-col space-y-2">
+                        <button onclick="checkQuiz(this, 'correct', 'quiz-1')" class="py-2 px-4 bg-white dark:bg-slate-800 border border-pink-200 dark:border-pink-800 rounded-xl hover:bg-pink-100 dark:hover:bg-pink-900/50 transition dark:text-slate-200">각설탕 6~8개</button>
+                        <button onclick="checkQuiz(this, 'wrong', 'quiz-1')" class="py-2 px-4 bg-white dark:bg-slate-800 border border-pink-200 dark:border-pink-800 rounded-xl hover:bg-pink-100 dark:hover:bg-pink-900/50 transition dark:text-slate-200">각설탕 2개</button>
+                    </div>
+                    <!-- 틀렸을 때 나타나는 버튼 -->
+                    <button onclick="resetQuiz('quiz-1')" class="reset-btn hidden mt-4 text-sm font-bold text-pink-500 underline decoration-dotted cursor-pointer mx-auto">다시 선택하기</button>
+                    <!-- 맞혔을 때 나타나는 메시지 -->
+                    <div class="success-msg hidden mt-4 p-2 bg-green-100 dark:bg-green-900/40 rounded-xl border border-green-200 dark:border-green-800">
+                        <span class="font-bold text-green-600 dark:text-green-400">참 잘했어요! ✨</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Item 2 -->
+                <div id="quiz-2" class="relative p-6 border-2 border-dashed border-blue-200 dark:border-blue-900 rounded-3xl text-center card-hover bg-blue-50/30 dark:bg-blue-900/10">
+                    <div class="text-6xl mb-4">🥤</div>
+                    <h3 class="text-xl font-bold mb-4 dark:text-blue-200">초코 자바칩 프라페</h3>
+                    <div class="quiz-options flex flex-col space-y-2">
+                        <button onclick="checkQuiz(this, 'wrong', 'quiz-2')" class="py-2 px-4 bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 rounded-xl hover:bg-blue-100 dark:hover:bg-blue-900/50 transition dark:text-slate-200">각설탕 10개</button>
+                        <button onclick="checkQuiz(this, 'correct', 'quiz-2')" class="py-2 px-4 bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 rounded-xl hover:bg-blue-100 dark:hover:bg-blue-900/50 transition dark:text-slate-200">각설탕 20개 이상</button>
+                    </div>
+                    <!-- 틀렸을 때 나타나는 버튼 -->
+                    <button onclick="resetQuiz('quiz-2')" class="reset-btn hidden mt-4 text-sm font-bold text-blue-500 underline decoration-dotted cursor-pointer mx-auto">다시 선택하기</button>
+                    <!-- 맞혔을 때 나타나는 메시지 -->
+                    <div class="success-msg hidden mt-4 p-2 bg-green-100 dark:bg-green-900/40 rounded-xl border border-green-200 dark:border-green-800">
+                        <span class="font-bold text-green-600 dark:text-green-400">참 잘했어요! ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problem-section" class="py-24 transition-colors">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4 dark:text-white">달콤함이 주는 4가지 경고 ⚠️</h2>
+            <p class="text-slate-500 dark:text-slate-400">너무 많은 설탕은 우리 몸을 아프게 만들어요.</p>
+        </div>
+        <div class="container mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-[40px] shadow-xl border-t-8 border-yellow-400 card-hover">
+                <div class="text-5xl mb-6">🦷</div>
+                <h4 class="text-2xl font-bold mb-3 dark:text-white">치아가 아파요</h4>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">설탕은 충치균의 먹이가 되어 소중한 영구치를 썩게 만들어요.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-[40px] shadow-xl border-t-8 border-orange-400 card-hover">
+                <div class="text-5xl mb-6">📉</div>
+                <h4 class="text-2xl font-bold mb-3 dark:text-white">집중력이 뚝!</h4>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">갑자기 오른 혈당이 떨어지면 더 졸리고 짜증이 나기 쉬워요.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-[40px] shadow-xl border-t-8 border-red-400 card-hover">
+                <div class="text-5xl mb-6">⚖️</div>
+                <h4 class="text-2xl font-bold mb-3 dark:text-white">몸무게가 쑥!</h4>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">남은 당분은 지방으로 변해 소아비만과 성인병의 원인이 돼요.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-[40px] shadow-xl border-t-8 border-purple-400 card-hover">
+                <div class="text-5xl mb-6">🦴</div>
+                <h4 class="text-2xl font-bold mb-3 dark:text-white">키 성장을 방해</h4>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">설탕을 소화하느라 우리 몸의 칼슘이 빠져나가 뼈가 약해져요.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="py-24 solution-gradient rounded-[60px] mx-4 my-8 shadow-inner border border-sky-100 dark:border-sky-900 transition-colors">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-extrabold mb-8 text-slate-800 dark:text-white">이제부터 실천해요!<br><span class="text-sky-500 dark:text-sky-400">당당하게 설탕 줄이기</span></h2>
+                <ul class="space-y-6">
+                    <li class="flex items-start space-x-4 group">
+                        <span class="bg-white dark:bg-slate-700 text-sky-500 dark:text-sky-400 p-3 rounded-2xl shadow-sm font-bold border border-sky-100 dark:border-sky-800 group-hover:scale-110 transition">01</span>
+                        <div>
+                            <h5 class="text-xl font-bold text-slate-800 dark:text-slate-100">음료 대신 시원한 '물' 마시기</h5>
+                            <p class="text-slate-500 dark:text-slate-400">탄산음료와 에이드보다는 깨끗한 물이 우리 몸을 건강하게 해요.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4 group">
+                        <span class="bg-white dark:bg-slate-700 text-sky-500 dark:text-sky-400 p-3 rounded-2xl shadow-sm font-bold border border-sky-100 dark:border-sky-800 group-hover:scale-110 transition">02</span>
+                        <div>
+                            <h5 class="text-xl font-bold text-slate-800 dark:text-slate-100">자연의 단맛 '과일' 먹기</h5>
+                            <p class="text-slate-500 dark:text-slate-400">가공된 설탕 과자보다는 제철 과일의 비타민을 섭취해요.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4 group">
+                        <span class="bg-white dark:bg-slate-700 text-sky-500 dark:text-sky-400 p-3 rounded-2xl shadow-sm font-bold border border-sky-100 dark:border-sky-800 group-hover:scale-110 transition">03</span>
+                        <div>
+                            <h5 class="text-xl font-bold text-slate-800 dark:text-slate-100">영양성분표 확인하는 습관</h5>
+                            <p class="text-slate-500 dark:text-slate-400">뒷면의 '당류' 함량을 확인하고 적은 것을 골라보세요.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-8 rounded-[40px] border border-white dark:border-slate-700 shadow-xl">
+                <h3 class="text-2xl font-bold mb-6 text-center text-slate-800 dark:text-white">나의 다짐 한마디 ✍️</h3>
+                <div class="space-y-4">
+                    <input type="text" id="promise-input" placeholder="오늘부터 000 대신 물을 마실게요!" class="w-full p-4 rounded-2xl bg-white dark:bg-slate-700 border border-sky-100 dark:border-sky-900 text-slate-800 dark:text-white outline-none transition shadow-sm">
+                    <button onclick="savePromise()" class="w-full py-4 bg-sky-500 hover:bg-sky-600 text-white rounded-2xl font-bold transition shadow-lg shadow-sky-200 dark:shadow-sky-900/20">약속 저장하기</button>
+                </div>
+                <div id="promise-list" class="mt-8 space-y-3 max-h-48 overflow-y-auto pr-2 custom-scrollbar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center text-slate-400 dark:text-slate-500">
+        <p>© 2026 영양 교육 페이지 | 건강한 우리 몸을 만들어요!</p>
+    </footer>
+
+    <!-- Feedback Message Box -->
+    <div id="msg-box" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-8 py-4 rounded-full shadow-2xl border border-pink-100 dark:border-pink-900 hidden z-50 transition-all">
+        <span id="msg-text" class="font-bold text-pink-500 dark:text-pink-400"></span>
+    </div>
+
+    <script>
+        // Theme Toggle Logic
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerText = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                icon.innerText = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            const themeIcon = document.getElementById('theme-icon');
+            if (themeIcon) themeIcon.innerText = '☀️';
+        }
+
+        function checkQuiz(btn, type, containerId) {
+            const container = document.getElementById(containerId);
+            const buttons = container.querySelectorAll('.quiz-options button');
+            const resetBtn = container.querySelector('.reset-btn');
+            const successMsg = container.querySelector('.success-msg');
+            
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-40');
+            });
+
+            if(type === 'correct') {
+                btn.classList.add('bg-green-50', 'dark:bg-green-900/30', 'border-green-400', 'text-green-600', 'dark:text-green-400', 'opacity-100', 'scale-105');
+                btn.classList.remove('opacity-40');
+                showMsg("정답입니다! 🥳");
+                if(successMsg) successMsg.classList.remove('hidden'); // '참 잘했어요' 표시
+                if(resetBtn) resetBtn.classList.add('hidden'); // 정답일 땐 다시선택 버튼 숨김
+            } else {
+                btn.classList.add('bg-red-50', 'dark:bg-red-900/30', 'border-red-400', 'text-red-600', 'dark:text-red-400', 'opacity-100');
+                btn.classList.remove('opacity-40');
+                showMsg("아쉬워요! 다시 한번 생각해보세요. 🧪");
+                if(resetBtn) resetBtn.classList.remove('hidden'); // 오답일 때만 다시선택 버튼 표시
+                if(successMsg) successMsg.classList.add('hidden');
+            }
+        }
+
+        function resetQuiz(containerId) {
+            const container = document.getElementById(containerId);
+            const buttons = container.querySelectorAll('.quiz-options button');
+            const resetBtn = container.querySelector('.reset-btn');
+            const successMsg = container.querySelector('.success-msg');
+
+            buttons.forEach(b => {
+                b.disabled = false;
+                b.className = "py-2 px-4 bg-white dark:bg-slate-800 border rounded-xl transition dark:text-slate-200";
+                if(containerId === 'quiz-1') {
+                    b.classList.add('border-pink-200', 'dark:border-pink-800', 'hover:bg-pink-100', 'dark:hover:bg-pink-900/50');
+                } else {
+                    b.classList.add('border-blue-200', 'dark:border-blue-800', 'hover:bg-blue-100', 'dark:hover:bg-blue-900/50');
+                }
+            });
+
+            if(resetBtn) resetBtn.classList.add('hidden');
+            if(successMsg) successMsg.classList.add('hidden');
+        }
+
+        function showMsg(text) {
+            const msgBox = document.getElementById('msg-box');
+            const msgText = document.getElementById('msg-text');
+            msgText.innerText = text;
+            msgBox.classList.remove('hidden');
+            msgBox.classList.add('animate-bounce');
+            setTimeout(() => {
+                msgBox.classList.add('hidden');
+                msgBox.classList.remove('animate-bounce');
+            }, 3000);
+        }
+
+        function savePromise() {
+            const input = document.getElementById('promise-input');
+            const list = document.getElementById('promise-list');
+            if(!input.value) return;
+            const div = document.createElement('div');
+            div.className = "bg-white dark:bg-slate-700 p-4 rounded-2xl border border-sky-50 dark:border-sky-900 text-slate-700 dark:text-slate-200 text-sm shadow-sm animate-pulse flex items-center space-x-2";
+            div.innerHTML = `<span class="text-sky-400 text-lg">✨</span> <span>${input.value}</span>`;
+            list.prepend(div);
+            input.value = '';
+            setTimeout(() => div.classList.remove('animate-pulse'), 1000);
+        }
+    </script>
+</body>
+</html>
